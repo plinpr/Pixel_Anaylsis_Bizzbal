@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>이미지 색상 분석</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🎨 이미지 색상 분석</h1>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+
+    <div class="card">
+      <h2>RGB 입력</h2>
+
+      <div id="colorInputs">
+        <div class="color-row">
+          <input name="rgb_codes" placeholder="241,185,241">
+          <input name="color_names" placeholder="연핑크색">
+        </div>
+      </div>
+
+      <button type="button" onclick="addColor()">+ 색상 추가</button>
+    </div>
+
+    <div class="card">
+      <h2>이미지 업로드</h2>
+      <input type="file" name="image">
+    </div>
+
+    <button class="submit-btn" type="submit">분석하기</button>
+
+  </form>
+
+</div>
+
+<script>
+function addColor() {
+  const div = document.createElement('div');
+  div.className = 'color-row';
+  div.innerHTML = `
+    <input name="rgb_codes" placeholder="R,G,B">
+    <input name="color_names" placeholder="색 이름">
+  `;
+  document.getElementById('colorInputs').appendChild(div);
+}
+</script>
+
+</body>
+</html>

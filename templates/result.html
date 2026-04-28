@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>결과</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>필요한 비즈 수🌈</h1>
+
+  <div class="card">
+    {% for color, count, rgb in total %}
+    <div class="color-item">
+      <div class="color-box" style="background: rgb{{ rgb }}"></div>
+      <div>{{ color }}: {{ count }} 개</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <hr>
+
+  <button onclick="toggleColumns()" id="toggleBtn" class="submit-btn">
+  열 별로 자세히 보기
+</button>
+
+  <div id="columnSection" style="display: none;">
+
+  {% for col in columns %}
+  <div class="card">
+    <h2>열 {{ loop.index }}</h2>
+
+    {% for color, count, rgb in col %}
+    <div class="color-item">
+      <div class="color-box" style="background: rgb{{ rgb }}"></div>
+      <div>{{ color }}: {{ count }} 개</div>
+    </div>
+    {% endfor %}
+
+  </div>
+  {% endfor %}
+
+</div>
+
+</div>
+
+<script>
+function toggleColumns() {
+  const section = document.getElementById("columnSection");
+  const btn = document.getElementById("toggleBtn");
+
+  if (section.style.display === "none") {
+    section.style.display = "block";
+    btn.innerText = "닫기";
+  } else {
+    section.style.display = "none";
+    btn.innerText = "열 별로 자세히 보기";
+  }
+}
+</script>
+
+</body>
+</html>
